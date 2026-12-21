@@ -78,9 +78,31 @@ footer_powered_separator: "."
     </section>
 
     <section class="ch-section bharat-submission-notice" aria-labelledby="bharat-submission-heading">
-      <h2 id="bharat-submission-heading">Phase 1 Submission Update</h2>
-      <p>Project submission form(for Phase 1) along with submission guidelines has been sent out to the registered email id of Team Leaders of every team.</p>
-      <p class="bharat-submission-deadline"><strong>Phase 1 submission deadline: 25 November 2026</strong></p>
+      <div class="bharat-results-stat" aria-hidden="true">
+        <span>106</span>
+        Teams shortlisted
+      </div>
+      <div class="bharat-results-copy">
+        <div class="bharat-results-label">
+          <span class="bharat-results-new"><span aria-hidden="true">✦</span> NEW</span>
+          <span>Challenge milestone · Phase 1</span>
+        </div>
+        <h2 id="bharat-submission-heading">Phase 1 Shortlisting Results</h2>
+        <p>A total of <strong>106 teams</strong> have been shortlisted following Phase 1 of the Bharat AI-SoC Challenge.</p>
+        <p class="bharat-results-confirmation">Confirmation emails have been sent to the team leaders of all shortlisted teams.</p>
+      </div>
+      <script>
+        (() => {
+          // Set this shared UTC cutoff to seven days after publication (planned 21 Dec 2026, 14:00 UTC).
+          const expiresAt = Date.parse('2026-12-28T14:00:00Z');
+          const remaining = expiresAt - Date.now();
+          if (remaining > 0) {
+            const banner = document.currentScript.closest('.bharat-submission-notice');
+            banner.classList.add('bharat-results-fresh');
+            setTimeout(() => banner.classList.remove('bharat-results-fresh'), remaining);
+          }
+        })();
+      </script>
     </section>
 
     <section class="ch-section ch-section--featured bharat-overview">
