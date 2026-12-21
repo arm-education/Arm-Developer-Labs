@@ -1487,33 +1487,140 @@ html {
   color: var(--text-dark);
 }
 
+@keyframes bharat-results-glow {
+  50% {
+    box-shadow: 0 0 14px 2px rgba(239, 197, 128, 0.65);
+  }
+}
+
+@keyframes bharat-results-badge-glow {
+  50% {
+    background-color: #ffda99;
+    box-shadow: 0 0 10px 1px rgba(239, 197, 128, 0.8);
+  }
+}
+
 .bharat-2026-challenge .bharat-submission-notice {
-  padding: 20px clamp(18px, 3vw, 28px);
-  border-left: 3px solid var(--purple-accent);
-  background: #fffaf2;
+  display: grid;
+  grid-template-columns: minmax(172px, 23%) minmax(0, 1fr);
+  padding: 26px clamp(18px, 3vw, 32px);
+  border: 1px solid #a47b40;
+  background: #24221d;
   box-shadow: none;
   overflow-wrap: anywhere;
-}
 
-.bharat-2026-challenge .bharat-submission-notice h2 {
-  margin: 0 0 8px;
-  padding: 0;
-  font-size: 20px;
-  line-height: 1.35;
-}
+  .bharat-results-stat,
+  .bharat-results-label {
+    color: #efc580;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
 
-.bharat-2026-challenge .bharat-submission-notice h2::before {
-  content: none;
-}
+  .bharat-results-label {
+    display: flex;
+    text-wrap: balance;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
 
-.bharat-2026-challenge .bharat-submission-notice p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-}
+  .bharat-results-new {
+    display: none;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: #efc580;
+    color: #24221d;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
 
-.bharat-2026-challenge .bharat-submission-notice .bharat-submission-deadline {
-  margin-top: 10px;
+  &.bharat-results-fresh {
+    .bharat-results-new {
+      display: inline-block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &, .bharat-results-new {
+        animation: bharat-results-glow 2.5s ease-in-out infinite;
+      }
+
+      .bharat-results-new {
+        animation-name: bharat-results-badge-glow;
+      }
+    }
+  }
+
+  .bharat-results-stat {
+    align-self: center;
+    padding-right: 20px;
+    text-align: center;
+
+    span {
+      display: block;
+      margin-bottom: 8px;
+      font-size: clamp(64px, 7vw, 84px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+  }
+
+  .bharat-results-copy {
+    padding-left: clamp(22px, 3vw, 36px);
+    border-left: 1px solid rgba(239, 197, 128, 0.4);
+  }
+
+  h2 {
+    margin: 6px 0 10px;
+    padding: 0;
+    color: #fff;
+    font-size: clamp(22px, 2.3vw, 28px);
+    font-weight: 700;
+    line-height: 1.25;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: #f7f3ec;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  strong {
+    color: inherit;
+  }
+
+  .bharat-results-confirmation {
+    margin-top: 8px;
+    color: #f1d5a6;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 18px;
+    text-align: center;
+
+    .bharat-results-stat {
+      padding: 0 0 18px;
+    }
+
+    .bharat-results-label {
+      justify-content: center;
+    }
+
+    .bharat-results-copy {
+      padding: 18px 0 0;
+      border-left: none;
+      border-top: 1px solid rgba(239, 197, 128, 0.4);
+    }
+  }
 }
 
 .bharat-2026-challenge .bharat-course-notice {
